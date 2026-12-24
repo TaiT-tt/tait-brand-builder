@@ -1,47 +1,10 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先手 · 课程知识库</title>
-<style>*{box-sizing:border-box}body{margin:auto;padding:0 6vw 48px;max-width:1330px;color:#152b23;background:#f6f5ee;font:16px/1.65 system-ui}header,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}header{padding:24px 0;border-bottom:1px solid #bac5bb}a{color:inherit}header b{font-size:21px}main{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:9vh 0}h1{font-size:clamp(42px,5vw,78px);line-height:1.14;letter-spacing:-.055em;margin:20px 0}em{font-style:normal;color:#16815b}p{max-width:28em}button,.get{display:inline-block;border:0;font:inherit;font-weight:600;cursor:pointer;background:#153e31;color:white;padding:13px 22px;border-radius:14px;text-decoration:none;transition:.2s}.get{margin-top:18px}button:hover,.get:hover{transform:translateY(-2px)}article{background:white;padding:clamp(20px,3vw,44px);border-radius:28px;box-shadow:0 18px 60px #1833240e}nav{justify-content:start;flex-wrap:wrap;gap:6px}nav button{background:#eff2ee;color:#294536;font-size:15px;padding:9px 13px}button[aria-pressed=true]{background:#c2ef86}textarea{display:block;width:100%;height:210px;margin:22px 0;border:none;border-block:1px solid #ddd;padding:18px 0;font:18px/1.7 system-ui;resize:vertical;color:inherit}footer{border-top:1px solid #bac5bb;padding-top:20px;color:#465e53}small{font-weight:600}@media(max-width:800px){main{grid-template-columns:1fr;padding:32px 0}header b{font-size:16px}}.lessons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}.lessons a{background:#e6ecdf;color:#173f30;padding:18px;border-radius:16px;font-weight:700;text-decoration:none}.lessons a:first-child{background:#c2ef86}.lessons a:hover{box-shadow:inset 0 0 0 2px #16815b}.lessons span{display:block;font-size:14px;font-weight:450;margin-top:4px}main{padding:6vh 0}@media(max-width:850px){.lessons{grid-template-columns:1fr 1fr;gap:8px}.lessons a{padding:13px}.lessons span{font-size:13px}}@media(max-width:430px){header{font-size:14px}header b{font-size:15px}}
-main{grid-template-columns: .86fr 1.14fr;gap:4vw;padding:32px 0}article{min-width:0;padding:clamp(20px,2.6vw,34px)}
-#steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#steps button{padding:10px 0;font-size:clamp(13px,1.1vw,16px);white-space:pre;font-variant-numeric:tabular-nums}h2{margin:24px 0 6px;line-height:1.3;letter-spacing:-.03em}#hint{margin:0;color:#466353;font-size:15px;max-width:none}
-textarea{font:16px/1.7 system-ui;margin:16px 0;padding:12px 0;height:188px}
-.actions{display:flex;justify-content:space-between;align-items:center}#next{background:transparent;color:#153e31;padding-inline:4px}#status{display:block;font-size:14px;color:#146143}#status:not(:empty){padding-top:8px}button:disabled{opacity:.55}footer{font-size:14px}
-@media(max-width:960px){main{grid-template-columns:1fr}main section p,main section small{display:none}h1{font-size:28px;margin:0}h1 br{display:none}main section{display:flex;align-items:center;justify-content:space-between;gap:12px}.get{font-size:14px;white-space:nowrap;margin:0;padding:10px}main{padding:22px 0}}
-@media(max-width:600px){body{padding:0 4vw 24px}header{padding:14px 0}.lessons{margin-top:14px}.lessons a{font-size:14px;padding:10px}.lessons span{font-size:12px}#steps{grid-template-columns:1fr 1fr}h1{font-size:21px}h1 br{display:block}h2{font-size:21px}textarea{height:220px}article{padding:16px;border-radius:20px}}
-</style>
-<header><b>先手 / TAIT　课程知识库</b><a href="https://github.com/TaiT-tt/tait-brand-builder">GitHub ↗</a></header>
-<nav class="lessons" aria-label="课程知识库"><a href="prep.html#start">注册和部署<span>初云 · FlClash · ChatGPT</span></a><a href="prep.html#plus">会员充值<span>PayPRM · 订单与客服</span></a><a href="prep.html#gmail">注册 Gmail<span>创建账号与收发测试</span></a><a href="prep.html#gmail-help">常见问题<span>搜索 44 个问题</span></a></nav>
-<main><section><small>品牌 Skill 生成器　V1.2.0</small><h1>把你的品牌，<br>教给 <em>Codex。</em></h1><p>从一份机构介绍、几张海报开始。让 AI 熟悉你的口吻和审美，做出能继续改的设计稿。</p><a class="get" href="tait-brand-builder-v1.2.0.zip" download>下载品牌生成器 ↓</a></section>
-<article aria-label="操作指南">
-<nav id="steps" aria-label="操作步骤"></nav>
-<h2 id="title"></h2><p id="hint"></p>
-<textarea id="prompt" aria-label="可编辑的 Codex 提示词" spellcheck="false"></textarea>
-<div class="actions"><button id="copy">复制提示词</button><button id="next"></button></div>
-<span id="status" role="status"></span>
-</article></main>
-<footer>第一次使用？下载 ZIP，拖入 Codex 并发送「请安装这个 Skill」。安装完成后新开对话，从第 1 步开始。<br>资料只需拖进 Codex。本页不接收文件。建库需要 Python 3.9+，工作台需要 Node.js 20+。 <a href="https://github.com/TaiT-tt/tait-brand-builder#readme">查看使用说明 ↗</a></footer>
-<script>
-const steps=[
-['assets','拖入资料','把品牌资产库拖进 Codex','在电脑上找到整理好的文件夹或 ZIP，拖进 Codex 对话框，附上下面这句话。','用 $tait-brand-builder 读取我刚拖入的品牌资产库。请先检查能打开哪些文件，列出已有资料、缺少的关键信息和需要核对的素材权限。不要改动原件，暂时不生成品牌包。'],
-['build','首次建库','确认 AI 怎样理解你的品牌','继续在同一个对话里发送。回答提问后，检查品牌定位、表达口吻和视觉方向。','用 $tait-brand-builder 根据刚才的资料，整理我们的品牌定位、主要客户、课程特点、说话方式和视觉风格。只问影响首次创作的关键问题，给我一份简短的品牌摘要和建议随包携带的素材清单，等我确认后再生成。'],
-['install','生成安装','生成品牌 Skill，打开工作台','确认摘要和可用素材后再发送。记下生成的 Skill 名称，保留工作台链接。','我确认刚才的品牌摘要和素材范围。请用 $tait-brand-builder 生成并安装我的品牌专属 Skill，检查运行环境，启动并打开本地工作台。验证项目、素材库、排版和像素面板，告诉我 Skill 名称、工作台网址、存放位置和下次如何启动。遇到同名旧包时先保留备份。'],
-['poster','测试海报','用一句话试做海报','新开 Codex 对话，填入上一步返回的名称。可以直接在下方修改活动主题。','调用【我的品牌 Skill 名称】，用已确认的品牌资料设计一张寒假招生海报，尺寸 1080 × 1440 像素。直接保存到工作台的项目面板，保留可独立编辑的文字、标识、图片和图形。未确认的日期、价格和名额先不写。重新打开检查后，给我项目链接和 PNG 预览。'],
-['style','换个风格','用参考图试一个新方向','可选。在刚才的对话里附上喜欢的海报，指出哪张图的哪些地方吸引你。','用 $tait-brand-builder 对照我的品牌包和这些参考图，提炼配色、字体、构图和图形特点，提出适合我们的新视觉规范。保留原 Logo、品牌理念和活动事实，不照搬参考图里的角色或文字。先把上一张海报另存为可编辑试稿，给我前后对照，暂不改原稿和长期规范。'],
-['sync','更新全部设计','把满意的风格应用到全部项目','可选。确认试稿满意，保存工作台中正在编辑的内容后再发送。此步会改写已有项目。','我确认采用刚才的新视觉方向。请用 $tait-brand-builder 先备份品牌规范和工作台项目，再同步更新品牌 Skill、色板、全部现有设计及默认样例。按原尺寸逐个重排，保留有效事实、原项目链接和可编辑图层。遇到新版冲突别覆盖。逐个重开并导出预览，告诉我更新结果和如何恢复备份。']
-];
-const by=id=>document.getElementById(id),area=by('prompt'),next=by('next'),statusEl=by('status'),drafts=steps.map(s=>s[4]);
-let current=0;
-const tabs=steps.map(([id,label],i)=>{
- const b=document.createElement('button');b.textContent='0'+(i+1)+'  '+label;b.onclick=()=>go(id);by('steps').append(b);return b
-});
-function show(){
- current=Math.max(0,steps.findIndex(s=>s[0]===location.hash.slice(1)));
- tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===current));
- by('title').textContent=steps[current][2];by('hint').textContent=steps[current][3];
- area.value=drafts[current];area.scrollTop=0;statusEl.textContent='';by('copy').disabled=!area.value.trim();
- next.textContent=current===steps.length-1?'回到第一步 ↑':'下一步 →'
-}
-area.oninput=()=>{drafts[current]=area.value;by('copy').disabled=!area.value.trim();statusEl.textContent=''};
-function go(id){history.pushState(null,'','#'+id);show()}
-next.onclick=()=>go(steps[(current+1)%steps.length][0]);
-by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(area.value);statusEl.textContent='已复制，去 Codex 粘贴发送'}catch{area.focus();area.select();statusEl.textContent='已选中，请手动复制'}};
-window.onhashchange=show;show()
-</script></html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先手 · 网络部署与 ChatGPT 注册</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1080px,88%);color:#153e31;background:#f6f5ee;font:16px/1.6 system-ui,sans-serif}header,footer,a{display:flex;align-items:center;justify-content:space-between}a{color:inherit;text-decoration:none}header{padding:24px 0;border-bottom:1px solid #bdc9bb;font-weight:700;font-size:21px}header a,footer{font-weight:500;font-size:14px}main{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:10vh 0}h1{font-size:clamp(40px,5vw,66px);line-height:1.18;letter-spacing:-.045em;margin:0 0 32px}em{color:#16815b;font-style:normal}.start{background:#153e31;color:white;padding:14px 22px;max-width:210px;border-radius:12px;font-weight:600}nav{background:white;border-radius:22px;padding:10px;box-shadow:0 12px 48px #153e3108}nav a{padding:17px 18px;border-radius:12px;font-size:18px;font-weight:600;gap:18px}nav a:before{content:attr(data-step);font:14px monospace;color:#526d5d}nav a:after{content:'→';margin-left:auto}nav a:first-child{background:#c2ef86}nav a:hover{background:#e6ecdf}a:hover{color:#148059}.start:hover{background:#215d48;color:white}footer{border-top:1px solid #bdc9bb;padding:18px 0;color:#475d50} @media(max-width:760px){main{display:block;padding:32px 0}header{font-size:17px}nav{margin-top:28px}nav a{font-size:16px;padding:13px}h1{margin-bottom:20px}.start{display:none}footer{flex-wrap:wrap;gap:12px}}
+</style></head><body>
+<header>先手 / TAIT<a href="tait-brand-builder-v1.2.0.zip" download>下载品牌生成器 ↓</a></header>
+<main><section><h1>网络部署与<br><em>ChatGPT 注册</em></h1><a class="start" href="prep.html#start">查看全部步骤 <span>→</span></a></section>
+<nav aria-label="课前准备"><a data-step="01" href="prep.html#vpn">初云注册与订阅</a><a data-step="02" href="prep.html#install">安装 FlClash</a><a data-step="03" href="prep.html#connect">导入订阅与连接</a><a data-step="04" href="prep.html#ip">断开与切换线路</a><a data-step="05" href="prep.html#gpt">注册 ChatGPT</a><a data-step="06" href="prep.html#download">安装 ChatGPT 桌面版</a></nav></main>
+<footer><span>Mac / Windows</span><a href="https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories">查看 ChatGPT 支持的地区 ↗</a></footer>
+</body></html>
